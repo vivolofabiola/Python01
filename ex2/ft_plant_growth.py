@@ -14,7 +14,7 @@ class Plant:
 
     def show(self):
         height = round(self.height, 1)
-        print(f"{self.name}: {height}cm, " f"{self.days_old} days old")
+        print(f"{self.name}: {height}cm, {self.days_old} days old")
 
 
 if __name__ == "__main__":
