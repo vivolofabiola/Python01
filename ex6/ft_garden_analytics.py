@@ -3,18 +3,25 @@
 class Plant:
     class Statistics:
         def __init__(self):
-            self.age_calls = Plant.age_calls
-            self.grow_calls = Plant.grow_calls
-            self.show_calls = Plant.show_calls
+            self._age_calls = 0
+            self._grow_calls = 0
+            self._show_calls = 0
 
         def increment_age_calls(self):
-            self.age_calls += 1
+            self._age_calls += 1
 
         def increment_grow_calls(self):
-            self.grow_calls += 1
+            self._grow_calls += 1
 
         def increment_show_calls(self):
-            self.show_calls += 1
+            self._show_calls += 1
+
+        def display(self):
+            print(
+                f"Stats: {self._grow_calls} grow, "
+                f"{self._age_calls} age, "
+                f"{self._show_calls} show"
+            )
 
     def __init__(self, name, height, age, grow_rate):
         self._name = name
@@ -25,15 +32,15 @@ class Plant:
         self._statistics = Plant.Statistics()
 
     def grow(self):
-        Plant.grow_calls += 1
+        self._statistics.increment_grow_calls()
         self._height += self._grow_rate
 
     def age(self):
-        Plant.age_calls += 1
+        self._statistics.increment_age_calls()
         self._age += 1
 
     def show(self):
-        Plant.show_calls += 1
+        self._statistics.increment_show_calls()
         print(
             f"{self._name}: "
             f"{round(self._height, 1)}cm, "
@@ -82,12 +89,27 @@ class Seed(Flower):
 
 
 class Tree(Plant):
+
+    class Statistics(Plant.Statistics):
+        def __init__(self):
+            super().__init__()
+            self._shade_calls = 0
+
+        def increment_shade_calls(self):
+            self._shade_calls += 1
+
+        def display(self):
+            super().display()
+            print(f"{self._shade_calls} shade")
+
     def __init__(self, name, height, age, grow_rate, trunk_diameter):
         super().__init__(name, height, age, grow_rate)
+        self._statistics = Tree.Statistics()
         self.trunk_diameter = trunk_diameter
         self.has_produced = False
 
     def produce_shade(self):
+        self._statistics.increment_shade_calls()
         self.has_produced = True
         print(
             f"Tree {self._name} now produces "
@@ -120,6 +142,11 @@ class Vegetable(Plant):
         self.nutritional_value += 1
 
 
+def display_plant_statistics(plant):
+    print(f"[statistics for {plant._name}]")
+    plant.display_statistics()
+
+
 def main():
 
     print("=== Garden statistics ===")
@@ -134,7 +161,7 @@ def main():
     print("=== Flower")
     rose = Flower("Rose", 15, 10, 0.5, "red")
     rose.show()
-    print(f"[statistics for {rose._name.lower()}]")
+    display_plant_statistics(rose)
     rose.bloom()
     rose.show()
 
@@ -147,7 +174,7 @@ def main():
     print("\n=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, 2, "April")
     tomato.show()
-    print(f"[statistics for {tomato._name.lower()}]")
+    display_plant_statistics(tomato)
     for day in range(20):
         tomato.grow()
         tomato.age()
