@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
 
 class Plant:
-    def __init__(self, name, height, age, grow_rate):
+    def __init__(
+            self,
+            name: str,
+            height: float,
+            age: int,
+            grow_rate: float
+            ) -> None:
         self._name = name
         self._height = height
         self._age = age
         self._grow_rate = grow_rate
 
-    def grow(self):
+    def grow(self) -> None:
         self._height += self._grow_rate
 
-    def age(self):
+    def age(self) -> None:
         self._age += 1
 
-    def show(self):
+    def show(self) -> None:
         print(
             f"{self._name}: "
             f"{round(self._height, 1)}cm, "
@@ -22,15 +28,22 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name, height, age, grow_rate, color):
+    def __init__(
+            self,
+            name: str,
+            height: float,
+            age: int,
+            grow_rate: float,
+            color: str
+            ) -> None:
         super().__init__(name, height, age, grow_rate)
         self.color = color
         self.has_bloomed = False
 
-    def bloom(self):
+    def bloom(self) -> None:
         self.has_bloomed = True
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Color: {self.color}")
         if self.has_bloomed:
@@ -40,12 +53,20 @@ class Flower(Plant):
 
 
 class Tree(Plant):
-    def __init__(self, name, height, age, grow_rate, trunk_diameter):
+
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        grow_rate: float,
+        trunk_diameter: float,
+    ) -> None:
         super().__init__(name, height, age, grow_rate)
         self.trunk_diameter = trunk_diameter
         self.has_produced = False
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         self.has_produced = True
         print(
             f"Tree {self._name} now produces "
@@ -53,32 +74,40 @@ class Tree(Plant):
             f"{self.trunk_diameter} wide."
             )
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
 
 class Vegetable(Plant):
-    def __init__(self, name, height, age, grow_rate, harvest_season):
+
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        grow_rate: float,
+        harvest_season: str
+    ) -> None:
         super().__init__(name, height, age, grow_rate)
         self.nutritional_value = 0
         self.harvest_season = harvest_season
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Harvest season: {self.harvest_season}")
         print(f"Nutritional value: {self.nutritional_value}")
 
-    def grow(self):
+    def grow(self) -> None:
         super().grow()
         self.nutritional_value += 1
 
-    def age(self):
+    def age(self) -> None:
         super().age()
         self.nutritional_value += 1
 
 
-def main():
+def main() -> None:
 
     print("=== Garden Plant Types ===")
     print("=== Flower")

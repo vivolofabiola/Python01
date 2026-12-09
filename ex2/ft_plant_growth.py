@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
 class Plant:
-    def __init__(self, name, height, days_old, grow_rate):
+    def __init__(
+            self,
+            name: str,
+            height: float,
+            days_old: int,
+            grow_rate: float
+            ) -> None:
         self.name = name
         self.height = height
         self.days_old = days_old
         self.grow_rate = grow_rate
 
-    def grow(self):
+    def grow(self) -> None:
         self.height += self.grow_rate
 
-    def age(self):
+    def age(self) -> None:
         self.days_old += 1
 
-    def show(self):
+    def show(self) -> None:
         height = round(self.height, 1)
         print(f"{self.name}: {height}cm, {self.days_old} days old")
 

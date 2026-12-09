@@ -2,34 +2,39 @@
 
 
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(
+            self,
+            name: str,
+            height: float,
+            age: int
+            ) -> None:
         self._name = name
         self._height = height
         self._age = age
 
-    def get_height(self):
+    def get_height(self) -> float:
         return self._height
         # Return the height
 
-    def get_age(self):
+    def get_age(self) -> int:
         return self._age
         # Return the age
 
-    def set_height(self, height):
+    def set_height(self, height) -> None:
         if height < 0:
             print("Error: height can't be negative")
         else:
             self._height = height
         # Validate and update height
 
-    def set_age(self, age):
+    def set_age(self, age) -> None:
         if age < 0:
             print("Error: age can't be negative")
         else:
             self._age = age
         # Validate and update age
 
-    def show(self):
+    def show(self) -> None:
         print(
             f"{self._name}: "
             f"{round(self._height, 1)}cm, "
@@ -37,7 +42,7 @@ class Plant:
             )
 
 
-def main():
+def main() -> None:
     print("=== Garden Security System ===")
 
     rose = Plant("Rose", 15.0, 10)

@@ -2,12 +2,17 @@
 
 
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(
+            self,
+            name: str,
+            height: float,
+            age: int
+            ) -> None:
         self.name = name
         self.height = height
         self.age = age
 
-    def show(self):
+    def show(self) -> None:
         print(
             f"Created: {self.name}: "
             f"{round(self.height, 1)}cm, "
@@ -15,7 +20,7 @@ class Plant:
         )
 
 
-def main():
+def main() -> None:
     print("=== Plant Factory Output ===")
 
     rose = Plant("Rose", 25.0, 30)
