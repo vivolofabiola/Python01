@@ -20,8 +20,7 @@ if __name__ == "__main__":
     sunflower = Plant("Sunflower", 80, 45)
     cactus = Plant("Cactus", 15, 120)
 
-
-print("=== Garden Plant Registry ===")
-rose.show()
-sunflower.show()
-cactus.show()
+    print("=== Garden Plant Registry ===")
+    rose.show()
+    sunflower.show()
+    cactus.show()
