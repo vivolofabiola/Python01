@@ -134,7 +134,7 @@ class Tree(Plant):
             trunk_diameter: float
             ) -> None:
         super().__init__(name, height, age, grow_rate)
-        self._statistics = Tree.Statistics()
+        self._statistics: Tree.Statistics = Tree.Statistics()
         self.trunk_diameter = trunk_diameter
         self.has_produced = False
 
